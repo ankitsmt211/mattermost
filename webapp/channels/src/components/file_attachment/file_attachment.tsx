@@ -16,8 +16,7 @@ import GetPublicModal from 'components/get_public_link_modal';
 import Menu from 'components/widgets/menu/menu';
 import MenuWrapper from 'components/widgets/menu/menu_wrapper';
 
-import {Constants, FileTypes, ModalIdentifiers} from 'utils/constants';
-import {trimFilename} from 'utils/file_utils';
+import { Constants, FileTypes, ModalIdentifiers } from 'utils/constants';
 import {
     fileSizeToString,
     getFileType,
@@ -368,7 +367,6 @@ export default function FileAttachment(props: Props) {
         );
     } else if (fileInfo.archived && compactDisplay) {
         const fileName = fileInfo.name;
-        const trimmedFilename = trimFilename(fileName);
         fileThumbnail = (
             <ArchiveOutlineIcon
                 size={16}
@@ -379,7 +377,7 @@ export default function FileAttachment(props: Props) {
         filenameOverlay =
             (<span className='post-image__archived-name'>
                 <span className='post-image__archived-filename'>
-                    {trimmedFilename}
+                    {fileName}
                 </span>
                 <span className='post-image__archived-label'>
                     {formatMessage({

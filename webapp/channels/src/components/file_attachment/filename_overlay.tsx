@@ -12,8 +12,7 @@ import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 import ExternalLink from 'components/external_link';
 import AttachmentIcon from 'components/widgets/icons/attachment_icon';
 
-import {trimFilename} from 'utils/file_utils';
-import {localizeMessage} from 'utils/utils';
+import { localizeMessage } from 'utils/utils';
 
 type Props = {
 
@@ -63,7 +62,6 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
         } = this.props;
 
         const fileName = fileInfo.name;
-        const trimmedFilename = trimFilename(fileName);
 
         let filenameOverlay;
         if (compactDisplay) {
@@ -95,7 +93,7 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
                             download={fileName}
                             location='filename_overlay'
                         >
-                            {children || trimmedFilename}
+                            {children || fileName}
                         </ExternalLink>
                     </WithTooltip>
                 </div>
@@ -103,7 +101,7 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
         } else {
             filenameOverlay = (
                 <span className='post-image__name'>
-                    {trimmedFilename}
+                    {fileName}
                 </span>
             );
         }

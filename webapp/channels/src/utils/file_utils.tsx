@@ -51,14 +51,6 @@ export function canDownloadFiles(config: Partial<ClientConfig>): boolean {
     return true;
 }
 
-export function trimFilename(filename: string) {
-    let trimmedFilename = filename;
-    if (filename.length > Constants.MAX_FILENAME_LENGTH) {
-        trimmedFilename = filename.substring(0, Math.min(Constants.MAX_FILENAME_LENGTH, filename.length)) + '...';
-    }
-
-    return trimmedFilename;
-}
 
 export function getFileTypeFromMime(mimetype: string) {
     const mimeTypeSplitBySlash = mimetype.split('/');
